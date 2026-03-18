@@ -11,12 +11,12 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-	<header class="entry-header">
+	<header>
 		<?php
 		if ( ! is_front_page() ) {
-			the_title( '<h1 class="entry-title">', '</h1>' );
+			the_title( '<h1>', '</h1>' );
 		} else {
-			the_title( '<h2 class="entry-title">', '</h2>' );
+			the_title( '<h2>', '</h2>' );
 		}
 		?>
 	</header><!-- .entry-header -->
@@ -37,7 +37,7 @@
 	</div><!-- .entry-content -->
 
 	<?php if ( get_edit_post_link() ) : ?>
-		<footer class="entry-footer">
+		<footer>
 			<?php
 			edit_post_link(
 				sprintf(
