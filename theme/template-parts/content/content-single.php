@@ -11,8 +11,8 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-	<header class="entry-header">
-		<?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+	<header>
+		<?php the_title( '<h1>', '</h1>' ); ?>
 
 		<?php if ( ! is_page() ) : ?>
 			<div class="entry-meta">
@@ -49,7 +49,7 @@
 		?>
 	</div><!-- .entry-content -->
 
-	<footer class="entry-footer">
+	<footer>
 		<?php ss_entry_footer(); ?>
 	</footer><!-- .entry-footer -->
 

@@ -11,14 +11,14 @@
 
 <section>
 
-	<header class="page-header">
+	<header>
 		<?php if ( is_search() ) : ?>
 
-			<h1 class="page-title">
+			<h1>
 				<?php
 				printf(
 					/* translators: 1: search result title. 2: search term. */
-					'<h1 class="page-title">%1$s <span>%2$s</span></h1>',
+					'<h1>%1$s <span>%2$s</span></h1>',
 					esc_html__( 'Search results for:', 'blindspot' ),
 					get_search_query()
 				);
@@ -27,7 +27,7 @@
 
 		<?php else : ?>
 
-			<h1 class="page-title"><?php esc_html_e( 'Nothing Found', 'blindspot' ); ?></h1>
+			<h1><?php esc_html_e( 'Nothing Found', 'blindspot' ); ?></h1>
 
 		<?php endif; ?>
 	</header><!-- .page-header -->

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The main template file
  *
@@ -14,40 +15,30 @@
 
 get_header();
 ?>
+<?php
+if (have_posts()) {
 
-	<section id="primary">
-		<main id="main">
+	if (is_home() && ! is_front_page()) :
+?>
+		<header>
+			<h2><?php single_post_title(); ?></h2>
+		</header><!-- .entry-header -->
+<?php
+	endif;
 
-		<?php
-		if ( have_posts() ) {
+	// Load posts loop.
+	while (have_posts()) {
+		the_post();
+		get_template_part('template-parts/content/content');
+	}
 
-			if ( is_home() && ! is_front_page() ) :
-				?>
-				<header class="entry-header">
-					<h1 class="entry-title"><?php single_post_title(); ?></h1>
-				</header><!-- .entry-header -->
-				<?php
-			endif;
+	// Previous/next page navigation.
+	ss_the_posts_navigation();
+} else {
 
-			// Load posts loop.
-			while ( have_posts() ) {
-				the_post();
-				get_template_part( 'template-parts/content/content' );
-			}
-
-			// Previous/next page navigation.
-			ss_the_posts_navigation();
-
-		} else {
-
-			// If no content, include the "No posts found" template.
-			get_template_part( 'template-parts/content/content', 'none' );
-
-		}
-		?>
-
-		</main><!-- #main -->
-	</section><!-- #primary -->
-
+	// If no content, include the "No posts found" template.
+	get_template_part('template-parts/content/content', 'none');
+}
+?>
 <?php
 get_footer();
